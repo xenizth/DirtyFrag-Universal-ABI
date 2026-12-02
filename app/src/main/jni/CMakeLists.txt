@@ -5,7 +5,7 @@ set(JNI_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 set(CMAKE_ASM_FLAGS "${CMAKE_ASM_FLAGS} -I${JNI_DIR}")
 set(CMAKE_C_FLAGS   "${CMAKE_C_FLAGS} ${C_FLAGS} -I${JNI_DIR} -Wall -Wextra -fno-stack-protector -fomit-frame-pointer")
 
-# Build splicehelper - fixed flags for 32-bit ARM compatibility
+# Build splicehelper - works for BOTH 32-bit and 64-bit now!
 set(SPLICEHELPER "${JNI_DIR}/splicehelper")
 add_custom_command(
     OUTPUT "${SPLICEHELPER}"
@@ -14,7 +14,7 @@ add_custom_command(
             --sysroot=${CMAKE_SYSROOT}
             "${JNI_DIR}/splicehelper.c"
             -o "${SPLICEHELPER}"
-            -ffreestanding -static
+            -ffreestanding -nostdlib -static
     COMMAND "${CMAKE_STRIP}" "${SPLICEHELPER}"
     DEPENDS "${JNI_DIR}/splicehelper.c"
     COMMENT "Building splicehelper"
